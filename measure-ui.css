@@ -1,0 +1,94 @@
+/* The form sits in the document flow. No backdrop or automatic focus. */
+#krMeasure {
+  max-width: 29rem;
+  margin-top: 1.15rem;
+  border-top: 1px solid var(--line);
+  padding-top: .55rem;
+  font-size: .875rem;
+  line-height: 1.46;
+  text-align: left;
+  color: #43516e;
+}
+#krMeasure button {
+  font: inherit;
+  font-weight: 650;
+  color: #1238a7;
+  min-height: 34px;
+  padding: .3em .65em;
+  border-radius: .55em;
+  text-align: center;
+}
+#krMeasure #krStats {
+  display: inline-flex;
+  gap: .35em;
+  align-items: center;
+  font-weight: 700;
+  padding-inline: 0 .4em;
+  background: transparent;
+  color: #101d3c;
+}
+#krMeasure #krStats::after {
+  content: '';
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  width: .44em;
+  height: .44em;
+  margin: -.2em .25em 0 .35em;
+  transform: rotate(45deg);
+}
+#krMeasure #krStats[aria-expanded=true]::after {
+  transform: rotate(225deg);
+  margin-top: .18em;
+}
+#krMeasure #krStats:hover, #krMeasure a:hover { color: #1649ef }
+#krStatus { font-weight: 500; color: #43516e }
+#krMeasure p { color: inherit; margin: 0; max-width: none }
+#krMeasure .kr-choice {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5em;
+  margin-top: .65em;
+}
+#krMeasure .kr-choice a {
+  margin-right: auto;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  padding-block: .4em;
+}
+#krMeasure .kr-choice button {
+  border: 1px solid #aebfe8;
+  background: white;
+  min-height: 38px;
+  flex: 1;
+  white-space: nowrap;
+}
+#krMeasure .kr-choice button:enabled:hover { background: #e6edff }
+#krMeasure #krError { color: #9e261c; margin-top: .45em }
+#krMeasure.kr-popup {
+  flex: none;
+  width: 100%;
+  margin: 0;
+  padding: 1px 14px;
+  line-height: 1.3;
+  font-size: 12px;
+  background: #f6f8ff;
+}
+#krMeasure.kr-popup button { min-height: 26px; padding: 2px 6px }
+#krMeasure.kr-popup .kr-choice { margin: 7px 0 8px; gap: 5px }
+#krMeasure.kr-popup .kr-choice button { min-height: 29px; font-size: 12px }
+#krMeasure.kr-popup #krError { margin: 0 0 8px }
+body:has(.kr-popup:not([hidden]) #krOptions:not([hidden])) main {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+body:has(.kr-popup:not([hidden]) #krOptions:not([hidden])) main > * { flex-shrink: 0 }
+body:has(.kr-popup:not([hidden]) #krOptions:not([hidden])) main > .scroll {
+  flex: 1 0 auto;
+  overflow: visible;
+}
+@media (max-width: 29rem) {
+  #krMeasure:not(.kr-popup) .kr-choice a { width: 100% }
+  #krMeasure:not(.kr-popup) .kr-choice button { white-space: normal; min-width: 0 }
+}

@@ -1,0 +1,195 @@
+:root {
+  --ink: #101d3c;
+  --blue: #1649ef;
+  --acid: #dbfa65;
+  --pale: #f6f7fc;
+  --mute: #43516e;
+  --line: #d5dbea;
+  --space: clamp(4rem, 7.8vw, 7.2rem);
+  color: var(--ink);
+  background: var(--pale);
+  font: 100%/1.55 Inter, "Helvetica Neue", Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+body { overflow-wrap: break-word }
+[hidden] { display: none !important }
+button, input { font: inherit }
+button, a, summary, label, input { cursor: pointer }
+button, a { color: inherit }
+button { border: none; background: none; padding: 0; text-align: inherit }
+a { text-decoration: none }
+:focus-visible { outline: 3px solid #ed6b25; outline-offset: 3px }
+input { accent-color: var(--blue) }
+.skip { position: absolute; top: -150px; background: white; z-index: 20; padding: 1rem }
+.skip:focus { top: 0 }
+.frame { width: min(1216px, 90vw); margin-inline: auto }
+
+nav, .links, .brand, .actions, .topline, .sum, .support, footer > div, #legal {
+  display: flex;
+  align-items: center;
+}
+nav, .sum, .topline, .support, footer > div { justify-content: space-between }
+nav { height: 5.5rem; border-bottom: 1px solid var(--line); gap: 1rem }
+.brand { gap: .65rem; letter-spacing: -.055em; font-size: 1.54rem; font-weight: 850 }
+.links { gap: 2.4rem; font-size: .95rem; font-weight: 600 }
+.links a:hover, .link:hover, #legal a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .25rem }
+.flag { white-space: nowrap; font-size: .875rem; letter-spacing: .025em; border: 1px solid #b5c1dc; padding: .3rem .85rem; border-radius: 20px }
+
+.hero, .about, .install, .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6% }
+.hero { align-items: center; padding: clamp(2rem,4vw,4rem) 0 5.2rem; gap: 3.5% }
+.over { font-size: .875rem; letter-spacing: .055em; text-transform: uppercase; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: .6rem }
+.over::before { content: ""; flex: none; width: 1.25rem; height: .85rem; transform: skewX(-19deg); background: repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px) }
+h1, h2 { letter-spacing: -.064em; line-height: 1.015; font-weight: 800; text-wrap: balance }
+h1 { font-size: clamp(3rem, 6.6vw, 5.75rem); margin: 1.6rem 0 1.65rem; line-height: .98 }
+h1 span { color: var(--blue) }
+h2 { font-size: clamp(2.4rem, 4.25vw, 4rem); line-height: 1.05; margin: 1.2rem 0 }
+h3 { font-size: 1.3rem; line-height: 1.35; letter-spacing: -.03em }
+.lead { max-width: 29rem; font-size: clamp(1.05rem, 1.42vw, 1.22rem); line-height: 1.5; color: var(--mute) }
+.actions { gap: 1.6rem; margin: 2.05rem 0 .85rem; flex-wrap: wrap }
+.btn {
+  display: inline-flex; gap: .55rem; justify-content: center; align-items: center;
+  min-height: 3.25rem; padding: .8rem 1.38rem; border-radius: .72rem;
+  background: var(--blue); color: #fff; font-weight: 700; letter-spacing: -.015em;
+  font-size: 1rem; text-align: center; transition: background .15s, transform .15s;
+}
+.btn:hover { background: #123ac2; transform: translateY(-1px) }
+.link { font-weight: 650; font-size: .96rem; text-decoration: underline; text-underline-offset: 4px }
+.fine, .sub, .caption { font-size: .91rem; color: var(--mute) }
+.fine { max-width: 28rem }
+.full { width: 100%; min-height: 2.8rem }
+
+/* Course picker on a running track */
+.field { isolation: isolate; position: relative; background: var(--blue); border-radius: 1.65rem; overflow: hidden; padding: clamp(3rem,5vw,4.7rem) 5% 1.6rem; scroll-margin-top: 2rem }
+.track { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100% }
+.sample { margin: auto; width: min(100%, 25.7rem); background: #fff; box-shadow: 0 20px 50px #081c6c40; border-radius: 1rem; padding: 1.35rem }
+.topline { gap: .5rem; flex-wrap: wrap }
+.topline b { font-size: 1.38rem; letter-spacing: -.035em }
+.topline > span { color: var(--ink); background: var(--acid); border-radius: 5px; font-size: .875rem; padding: .1rem .55rem; font-weight: 700 }
+.sub { margin: .05rem 0 1rem }
+summary { list-style: none; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; flex: none; font-weight: 400; font-size: 1.45rem; line-height: 1; color: var(--blue) }
+summary:hover { color: var(--blue) }
+details[open] summary::after { content: "−" }
+summary small { font-weight: 500; font-size: .875rem; color: var(--mute); margin-left: auto; white-space: nowrap }
+#courses details { background: #f2f3fb; padding: .8rem .9rem; border-radius: .8rem; margin: .5rem 0 }
+#courses summary span { min-width: 0; line-height: 1.3; overflow-wrap: anywhere }
+#courses label { display: flex; gap: .6rem; align-items: center; background: white; border-radius: .4rem; padding: .54rem .5rem; margin-top: .4rem; font-size: .92rem }
+#courses label:hover { background: #fcfdff; box-shadow: inset 0 0 0 1px #869ae2 }
+#courses label:has(:checked) { box-shadow: inset 0 0 0 1.5px var(--blue) }
+input[type=checkbox] { width: 1.1rem; height: 1.1rem; flex: none; margin: 0 }
+#courses label time { margin-left: auto; font-size: .88rem; color: var(--mute) }
+.sum { margin: 1.1rem 0 .7rem; font-size: .95rem; flex-wrap: wrap; gap: .25rem }
+.sum .link { font-size: .875rem; color: var(--blue) }
+.caption { text-align: center; color: #fff; margin-top: 1.5rem; text-shadow: 0 1px 5px #1433b8; font-weight: 500 }
+#result:not(:empty) { font-size: .95rem; margin-top: 1rem }
+#result:not(.ok) { color: #783e00 }
+.ok { color: #10603e }
+#run { color: var(--blue); margin-block: .5rem .3rem }
+
+/* Sequence, installation, and questions */
+.ink { background: var(--ink); color: #fff }
+.ink .over { color: var(--acid) }
+.about, .install, .faq { padding-block: var(--space) }
+.about p:not(.over) { max-width: 26rem; color: #d1d9ee }
+.schedule article { display: grid; grid-template-columns: 5.8rem 1fr; gap: .5rem; padding-block: 1.6rem; border-top: 1px solid #485674 }
+.schedule article:last-child { padding-bottom: 0 }
+.schedule time { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--acid); font-size: 1.25rem }
+.schedule p, .install li p, .support p { margin-top: .3rem }
+.install p:not(.over), .faq details p { color: var(--mute) }
+.install p:not(.over) { max-width: 26rem }
+.install .btn { margin: 1.6rem 0 .6rem }
+.install ol { padding: 0; list-style: none; counter-reset: step }
+.install li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .9rem; counter-increment: step }
+.install li + li { margin-top: 1.8rem }
+.install li::before {
+  content: counter(step, decimal-leading-zero);
+  display: grid; place-items: center; background: #e2e8ff; color: var(--blue);
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: bold; font-variant-numeric: tabular-nums;
+}
+code { color: var(--ink); font-size: .95em; user-select: all; overflow-wrap: anywhere }
+.faq { border-top: 1px solid var(--line); grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr) }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 1.15rem }
+.faq summary { font-size: 1.14rem }
+.faq details p { margin: .8rem 1.5rem 0 0 }
+.support { background: var(--blue); color: white; margin-bottom: var(--space); border-radius: 1.25rem; padding: clamp(1.4rem, 3.5vw, 3.2rem); gap: 1.5rem }
+.support h3 { font-size: clamp(1.5rem, 2.1vw, 1.9rem) }
+.support .btn { flex: none; background: var(--acid); color: var(--ink) }
+.support .btn:hover { background: #eeffad }
+
+footer { background: white; border-top: 1px solid var(--line) }
+footer > div { padding-block: 2rem; gap: 1.4rem; flex-wrap: wrap }
+footer p { font-size: .875rem; color: var(--mute); max-width: 33rem }
+#legal { gap: 1.1rem; flex-wrap: wrap }
+#legal a { font-size: .9rem; text-decoration: underline; text-underline-offset: .18rem }
+
+dialog {
+  background: white; color: var(--ink); width: min(93vw, 30rem); max-height: 90dvh;
+  border: none; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 2rem 5rem #09184142;
+}
+dialog::backdrop { background: #0b1737a1 }
+dialog h2 { font-size: 1.75rem; letter-spacing: -.04em; margin: 0 }
+dialog p { color: var(--mute); margin: .9rem 0 }
+dialog .topline .close { font-size: 2rem; line-height: 1; padding: .35rem; margin-right: -.2rem }
+dialog .btn { margin-top: .4rem }
+#steps { background: var(--pale); padding: 0 .9rem; border-radius: .6rem }
+#steps div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .8rem; padding-block: .8rem; font-size: .925rem }
+#steps div + div { border-top: 1px solid var(--line) }
+#steps span:not(.ok) { color: #783e00 }
+
+@media (max-width: 61.25rem) {
+  .hero, .about, .install, .faq { grid-template-columns: minmax(0, 1fr); gap: 2.5rem }
+  .hero, .about, .install, .faq, .support { max-width: 710px }
+  h1 { font-size: clamp(2.5rem, 10vw, 5rem) }
+  h1 span br { display: none }
+  .lead, .fine, .about p:not(.over), .install p:not(.over) { max-width: 35rem }
+  .support { flex-direction: column; align-items: start }
+}
+@media (max-width: 43.75rem) {
+  nav { height: 4.7rem }
+  nav .links { display: none }
+  .brand { font-size: 1.3rem }
+  .intro .over { font-size: .78rem }
+  .hero { padding-block: 2.4rem 3.2rem }
+  h1 { font-size: clamp(2.18rem, 11vw, 4.45rem); margin-block: 1.32rem; line-height: 1.03 }
+  .field { padding: 2rem .7rem 1rem; border-radius: 1rem }
+  .actions { gap: 1rem }
+  .caption { font-size: .85rem; margin-top: 1rem }
+  .sample { padding: 1rem }
+  #courses label { font-size: .88rem; flex-wrap: wrap; gap: .25rem .4rem }
+  #courses details { padding: .75rem .65rem }
+  .schedule article { grid-template-columns: 4.2rem 1fr; gap: .4rem }
+  .schedule time { font-size: 1.06rem; margin-top: .14rem }
+  .flag { font-size: .82rem }
+  h3 { font-size: 1.16rem }
+  .actions .btn, .install .btn, .support .btn { width: 100% }
+  .actions .link { margin: auto }
+  .fine { text-align: center }
+  .faq h2 br { display: none }
+  .faq h2 { margin-bottom: 0 }
+  .topline b { font-size: 1.2rem }
+  .install li { gap: .75rem }
+  dialog { padding: 1.2rem }
+}
+@media (max-width: 25rem) {
+  #courses summary { display: grid; grid-template-columns: 1fr auto; gap: .15rem .5rem }
+  #courses summary small { margin-left: 0; grid-row: 2 }
+  #courses summary::after { grid-area: 1 / 2 / span 2 }
+  #courses label { display: grid; grid-template-columns: auto 1fr; row-gap: 0 }
+  #courses input { grid-row: span 2 }
+  #courses label time { margin-left: 0 }
+  .sample { padding: .85rem }
+  .over { letter-spacing: .02em }
+  .over::before { display: none }
+  .schedule article { display: block }
+  .schedule time { display: block; margin-bottom: .6rem }
+  .install li { display: block }
+  .install li::before { margin-bottom: .7rem }
+  .topline b { font-size: 1.1rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  * { transition: none !important }
+}

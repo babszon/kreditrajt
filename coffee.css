@@ -1,0 +1,18 @@
+#coffee { background: white; color:#101d3c; padding: 22px; border: 0; border-radius: 16px; width:min(430px,calc(100% - 24px)); max-width:calc(100% - 24px); max-height:calc(100% - 26px); box-shadow:0 12px 50px #1024522b; box-sizing:border-box; text-align:left }
+#coffee .coffeeBar { display:flex; align-items:center; justify-content:space-between; margin-bottom:15px }
+#coffee .coffeeBar span { display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:700; color:#1649ef }
+#coffee .coffeeBar svg { width:27px; height:27px; color:inherit; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+#coffee #coffeeClose { color:#43516e; width:32px; height:32px; padding:0; border-radius:50%; font:25px/1 Arial,sans-serif; text-align:center }
+#coffee #coffeeClose:hover, #coffee #coffeeBack:hover { background:#f2f3fb }
+#coffee h2 { font-size:24px; font-weight:850; line-height:1.16; letter-spacing:-.03em; margin:0; color:#101d3c }
+#coffee p { font:inherit; font-size:14px; line-height:1.45; color:#43516e; margin:10px 0 }
+#coffee .coffeeInfo { background:#f2f5ff; padding:12px 14px; border-radius:10px; margin:16px 0 12px }
+#coffee .coffeeInfo p { font-size:13px; margin:0; color:#253759 }
+#coffee #coffeeCreator { display:block; font-size:14px; margin-bottom:6px; overflow-wrap:anywhere; color:#0d39be }
+#coffee #coffeeData { font-size:12px; color:#52617d; margin:0 0 16px }
+#coffee #coffeeOut, #coffee #coffeeTrial, #coffee #coffeeBack { display:flex; text-align:center; text-decoration:none; align-items:center; justify-content:center; width:100%; min-height:40px; padding:9px 10px; font-size:14px; font-weight:750; line-height:1.3; border:0; border-radius:9px; color:#fff; background:#1649ef }
+#coffee #coffeeOut:hover,#coffee #coffeeTrial:hover { background:#103abc }
+#coffee #coffeeBack { color:#394d72; background:transparent; min-height:32px; margin-top:5px }
+#coffee [hidden],#coffee #coffeeCreator[hidden],#coffee #coffeeOut[hidden],#coffee #coffeeTrial[hidden] { display:none !important }
+#coffee :focus-visible { outline:2px solid #1649ef;outline-offset:3px }
+@media(max-width:420px) { #coffee { padding:18px } #coffee h2 {font-size:22px} }

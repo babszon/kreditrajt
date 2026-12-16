@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fc">
+  <title>Kreditrajt – Időzített Neptun-tárgyfelvétel Chrome-ban</title>
+  <meta name="description" content="Időzítsd a Neptun-tárgyfelvételt akár 14 nappal előre. Próbáld ki mintatárgyakkal, vagy töltsd le az ingyenes bétát asztali Chrome-hoz ZIP-fájlban.">
+  <link rel="canonical" href="https://babszon.github.io/kreditrajt/">
+  <meta property="og:title" content="Kreditrajt – ingyenes Neptun-kurzusválasztó">
+  <meta property="og:description" content="Kipróbálhatod kitalált tárgyakkal, belépés nélkül. A bővítmény asztali Chrome-hoz tölthető le.">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:url" content="https://babszon.github.io/kreditrajt/">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="coffee.css">
+  <link rel="stylesheet" href="measure-ui.css">
+  <script defer src="coffee.js"></script>
+  <script defer src="measure.js"></script>
+  <script defer src="measure-ui.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a href="#tartalom" class="skip">Ugrás a tartalomra</a>
+<nav class="frame" aria-label="Főmenü">
+  <a class="brand" href="#tartalom"><img src="mark.svg" width="36" height="36" alt="">Kreditrajt</a>
+  <div class="links"><a href="#menet">Így működik</a><a href="#telepites">Telepítés</a><a href="#gyik">Kérdések</a><a href="#tamogatas">Támogatás</a></div>
+  <span class="flag">1.3.1 béta</span>
+</nav>
+<main id="tartalom">
+  <section class="hero frame" aria-labelledby="cim">
+    <div class="intro">
+      <p class="over">Ingyenes bővítmény asztali Chrome-hoz</p>
+      <h1 id="cim">Nyolckor nyit?<br><span>Te már<br> kész vagy.</span></h1>
+      <p class="lead">Válaszd ki név szerint a tárgyaidat, jelöld be a kurzusokat, és időzítsd a felvételt akár 14 nappal előre. A kódokat a Kreditrajt olvassa be a Neptunból.</p>
+      <div class="actions">
+        <a href="Kreditrajt_1.3.1.zip" download class="btn">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          Letöltés · ZIP
+        </a>
+        <a href="#proba" class="link" id="start">Kipróbálom itt</a>
+      </div>
+      <p class="fine">A béta kézzel telepíthető, fejlesztői módban. Automatikus felvételt csak ott indíts, ahol az egyetemed engedi. Férőhelyet nem tudunk garantálni.</p>
+      <aside id="krMeasure" aria-label="Önkéntes használati statisztika" hidden>
+        <button id="krStats" type="button" aria-expanded="false" aria-controls="krOptions">Statisztika <span id="krStatus" aria-live="polite"></span></button>
+        <div id="krOptions" hidden>
+          <p id="krInfo">A fejlesztéshez az oldal megnyitását, a próbarajtot, a letöltési és a támogatási link használatát mérnénk. Véletlen böngészőazonosítót használunk, Neptun-adatot nem küldünk. A Supabase EU-s szerverén az utolsó 30 naptári napot tároljuk budapesti idő szerint. Bármikor kikapcsolhatod.</p>
+          <div class="kr-choice">
+            <a href="adatvedelem.html#statisztika" target="_blank" rel="noopener noreferrer">Adatvédelem ↗</a>
+            <button id="krDecline" type="button" aria-describedby="krInfo">Kikapcsolva hagyom</button>
+            <button id="krAccept" type="button" aria-describedby="krInfo">Engedélyezem</button>
+          </div>
+          <p id="krError" role="alert" hidden></p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="field" id="proba">
+      <svg aria-hidden="true" class="track" viewBox="0 0 620 660" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs><path id="curve" d="M-120 650 H208 Q515 650 515 368 V217 Q515 -30 859 -30"/></defs>
+        <g stroke="#fff" stroke-width="1.7" opacity=".39">
+          <use href="#curve" x="-280" y="-108"/><use href="#curve" x="-232" y="-90"/><use href="#curve" x="-184" y="-72"/><use href="#curve" x="-136" y="-54"/><use href="#curve" x="-88" y="-36"/><use href="#curve" x="-40" y="-18"/><use href="#curve" x="8"/><use href="#curve" x="56" y="18"/><use href="#curve" x="104" y="36"/>
+        </g>
+        <path d="M-30 637 L250 495 M-42 613 L238 471" stroke="#dbfa65" stroke-width="9"/>
+        <path d="M595 -100L504 90 L560 87L512 220L715 -46Z" fill="#dbfa65"/>
+      </svg>
+      <div class="sample">
+        <div class="topline"><b>Kurzusválasztó</b><span>Minta</span></div>
+        <p class="sub">Kitalált tárgyak · 2026/27/2</p>
+        <noscript>A bemutatóhoz engedélyezd a JavaScriptet.</noscript>
+        <div id="courses">
+          <details open>
+            <summary><span>Programozás I.</span><small>INF-101</small></summary>
+            <label><input type="checkbox" checked value="E01" data-kind="előadás"><span>E01 · Előadás</span><time datetime="10:00">Hétfő 10:00</time></label>
+            <label><input type="checkbox" value="G01" data-kind="gyakorlat"><span>G01 · Gyakorlat</span><time datetime="08:00">Kedd 8:00</time></label>
+            <label><input type="checkbox" value="G02" data-kind="gyakorlat"><span>G02 · Gyakorlat</span><time datetime="14:00">Kedd 14:00</time></label>
+          </details>
+          <details>
+            <summary><span>Gazdasági alapismeretek</span><small>GAZ-204</small></summary>
+            <label><input type="checkbox" value="E02" data-kind="előadás"><span>E02 · Előadás</span><time datetime="10:00">Szerda 10:00</time></label>
+          </details>
+          <details>
+            <summary><span>Diszkrét matematika</span><small>MAT-111</small></summary>
+            <label><input type="checkbox" value="E01" data-kind="előadás"><span>E01 · Előadás</span><time datetime="08:00">Csütörtök 8:00</time></label>
+            <label><input type="checkbox" value="G03" data-kind="gyakorlat"><span>G03 · Gyakorlat</span><time datetime="12:00">Péntek 12:00</time></label>
+          </details>
+        </div>
+        <div class="sum"><strong id="summary" aria-live="polite"></strong><button class="link" id="reset">Alaphelyzet</button></div>
+        <button class="btn full" id="check">Lista ellenőrzése</button>
+        <p role="status" id="result"></p>
+        <button class="link" id="run" aria-haspopup="dialog" hidden>Mutasd a rajtot a mintalistámmal →</button>
+      </div>
+      <div class="caption">Interaktív bemutató · Nincs Neptun-kapcsolat</div>
+    </div>
+  </section>
+
+  <section class="ink" id="menet">
+    <div class="frame about">
+      <div>
+        <p class="over">Önálló mód · Példa</p>
+        <h2>Két hét múlva<br> nyolckor.</h2>
+        <p>Ha a Neptun már mutatja a kurzusokat, ma összeállíthatod a listádat. Önálló módban elég egyszer jóváhagynod az időzítést. Utána bezárhatod a Neptun-lapot.</p>
+      </div>
+      <div class="schedule">
+        <article><time datetime="P14D">−14 nap</time><div><h3>Válaszd ki a kurzusokat</h3><p>A <b>Mentés és időzítés</b> gombbal nézd át a listát. Add meg a kezdést és a leállítást budapesti idő szerint. Az <b>Önálló mód</b> kiválasztása után hagyd jóvá az időzítést és a webhely elérését.</p></div></article>
+        <article><time>07:55</time><div><h3>Újra megnyílik a Neptun</h3><p>Öt perccel a kezdés előtt a Kreditrajt megnyitja a bezárt lapot. Ekkor már legyen ébren a géped, és fusson a Chrome. Ha a Neptun belépést vagy külön azonosítást kér, fejezd be a belépést.</p></div></article>
+        <article><time>08:00</time><div><h3>Sorra kerülnek a tárgyaid</h3><p>Egyező fiók, képzés és félév esetén a Kreditrajt sorban megpróbálja felvenni a tárgyaidat. A már felvetteket kihagyja. A bizonytalan eredményeket te ellenőrzöd a Neptunban.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame install" id="telepites">
+    <div>
+      <p class="over">Telepítés · Asztali Chrome</p>
+      <h2>Az első rajt előtt.</h2>
+      <p>A béta minden funkciója ingyenes. A ZIP-fájl tartalmát kézzel töltheted be az asztali Chrome-ba, fejlesztői módban. Először próbáld ki a bővítményt mintatárgyakkal.</p>
+      <a class="btn" href="Kreditrajt_1.3.1.zip" download>Kreditrajt letöltése · ZIP</a>
+      <p class="fine">1.3.1 béta · Kézi telepítés</p>
+    </div>
+    <ol>
+      <li><div><h3>Csomagold ki a letöltött fájlt</h3><p>Olyan mappát válassz, amit később is megtartasz. A Chrome innen olvassa be a bővítményt.</p></div></li>
+      <li><div><h3>Nyisd meg a bővítményeket</h3><p>Írd a Chrome címsorába, hogy <code>chrome://extensions</code>, majd kapcsold be a <b>Fejlesztői módot</b>.</p></div></li>
+      <li><div><h3>Töltsd be a Kreditrajtot</h3><p>Kattints a <b>Kicsomagolt bővítmény betöltése</b> gombra, és válaszd ki azt a mappát, amelyben a <code>manifest.json</code> fájl van.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="frame faq" id="gyik">
+    <div><p class="over">Gyakori kérdések</p><h2>Amit jó tudni<br> rajt előtt.</h2></div>
+    <div>
+      <details open><summary>Az én egyetememen is működik?</summary>
+        <p>Az összes egyetemen még nem ellenőriztük. A Dunaújvárosi Egyetem új Neptunjában a korábbi, 0.2.0-s verzió 19 tárgyat ismert fel a megjelenített találatok közül. Négy tárgynál ellenőriztük a név szerinti választást és a helyi mentést. Éles tárgyfelvételt nem indítottunk.</p>
+        <p>Más felületeket helyi mintákon teszteltünk. A saját Neptunodban először használd az <b>Ellenőrzés</b> gombot, és nézd át a felismert kurzusokat. Automatikus felvételt csak akkor indíts, ha az egyetemed engedélyezi.</p>
+      </details>
+      <details><summary>Honnan tudja, mikor nyit a tárgyfelvétel?</summary>
+        <p>A nyitás időpontját a kari tájékoztató alapján te adod meg. Ha egyelőre csak a kurzusokat választanád ki, a <b>Listára teszem</b> gombbal mentsd el őket. Az időzítést később is beállíthatod.</p>
+      </details>
+      <details><summary>Mikor zárhatom be a Neptun-lapot?</summary>
+        <p>Önálló módban az időzítés után bezárhatod. Ehhez a Kreditrajtnak fel kell ismernie a tárgyfelvételi oldal címét, a fiókodat, a képzésedet és a félévet. A Chrome engedélyt kérhet az adott egyetemi webhely eléréséhez.</p>
+        <p>Ha az önálló mód nem érhető el, vagy kikapcsolod, hagyd nyitva az eredeti, bejelentkezett lapot. Ha több mint négy perccel előre időzítesz, három perccel a rajt előtt emlékeztetőt kaphatsz. Ez csak a laphoz kötött módban működik. Lapbezárás vagy kijelentkezés után újra jóvá kell hagynod a futást.</p>
+      </details>
+      <details><summary>Végig bekapcsolva kell hagynom a gépet?</summary>
+        <p>Önálló módban a kezdés előtt legalább öt perccel indítsd el a Chrome-ot ugyanabban a profilban. A futás végéig legyen ébren a gép, és legyen internetkapcsolatod. A böngésző időzítője késhet.</p>
+        <p>Az <b>Ébren tartom a gépet a futás végéig</b> lehetőség már a jóváhagyástól hat, így akár két hétig is növelheti a fogyasztást. Alvó vagy kikapcsolt gépet a bővítmény nem tud elindítani.</p>
+      </details>
+      <details><summary>Meghosszabbítja a Kreditrajt a munkamenetet?</summary>
+        <p>A <b>Munkamenet meghosszabbítása</b> kapcsoló alapból be van jelölve, ha a bővítmény azonosítani tudja a fiókodat, a képzésedet és a félévet. A mentett lapon a Neptun egyértelmű lejárati figyelmeztetésénél a Kreditrajt automatikusan kérheti a hosszabbítást. Ehhez hagyd nyitva a lapot, és csak saját gépen használd a funkciót.</p>
+        <p>Bezárt lapon nincs hosszabbítás. Az önálló mód ettől még öt perccel a kezdés előtt újra megnyitja az oldalt. Ha az egyetem nem kínál hosszabbítást vagy lejárt a munkamenet, új belépésre lehet szükség. Önálló módban a Kreditrajt megvárja a belépést, és a beállított időszakon belül magától folytatja a felvételt, ha ugyanazt a fiókot, képzést és félévet ismeri fel. Eltérésnél leáll.</p>
+        <p>A DUE-n külön engedélyezhetsz egyetlen automatikus kattintást a <b>Bejelentkezés</b> gombra, ha a Chrome már kitöltötte a hallgatói űrlapot. Az ellenőrző kódot és minden további azonosítást te intézel.</p>
+      </details>
+      <details><summary>Hogyan próbálhatom ki az újranyitást?</summary>
+        <p>A telepített bővítményben nyisd meg a <b>Próba</b> oldalt. Üres próbalistánál az <b>Önálló próba · 45 mp</b> gomb egy kattintással időzíti mindkét mintatárgyat. Csukd be a próbalapot, a Chrome-ot hagyd futni. A lap nagyjából 30 másodperc után újra megnyílik, és a kattintástól számított 45. másodpercben elindul a próba.</p>
+        <p>Az azonnali próbához válaszd a <b>Beolvasás</b>, a <b>Hozzáadás</b>, majd az <b>Indítás most</b> gombot, és hagyd nyitva a lapot. Mindkét próba kitalált adatokkal működik.</p>
+      </details>
+      <details><summary>Mi lesz, ha betelik a gyakorlat vagy lefagy a Neptun?</summary>
+        <p>Betelt kurzusnál a többi tárgy sorra kerülhet. A bővítmény a beállított leállításig újrapróbálkozhat, ha egyértelműen átmeneti volt az elutasítás. Amikor a beküldés után elmarad a válasz, ellenőrizd a <b>Felvett tárgyak</b> és a <b>Felvett kurzusok</b> listáját. A bizonytalan tételt a Kreditrajt nem küldi be automatikusan újra.</p>
+      </details>
+      <details><summary>Hol tárolja a listámat?</summary>
+        <p>A tárgylista, az időzítés és az eredmények a Chrome-profilodban maradnak. A bővítmény a felismert fiókról és képzésről helyi lenyomatot ment, önálló módban a tárgyfelvételi oldal címét is megjegyzi. Neptun-jelszót nem tárol. Az itteni bemutató csak kitalált adatokat használ, és az oldal újratöltésekor alaphelyzetbe áll. <a class="link" href="adatvedelem.html">Adatvédelem</a></p>
+      </details>
+    </div>
+  </section>
+  <aside id="tamogatas" class="frame support" aria-label="Önkéntes támogatás">
+    <div><h3>Jól jött a Kreditrajt?</h3><p>Ha segített a tárgyfelvételben, meghívhatsz egy kávéra. A Kreditrajt mindenki számára ingyenes.</p></div>
+    <button class="btn" id="cheers" type="button" aria-haspopup="dialog" aria-controls="coffee">Meghívlak egy kávéra</button>
+  </aside>
+</main>
+<footer><div class="frame">
+  <a class="brand" href="#tartalom"><img width="30" height="30" src="mark.svg" alt="">Kreditrajt</a>
+  <p>A Kreditrajt független fejlesztés. Nincs hivatalos kapcsolata a Neptun üzemeltetőjével vagy az egyetemekkel.</p>
+  <div id="legal"><a href="adatvedelem.html">Adatvédelem</a><a href="impresszum.html">Impresszum</a><a href="feltetelek.html">Használati feltételek</a></div>
+</div></footer>
+
+<dialog id="race" aria-labelledby="raceTitle" aria-describedby="raceDesc">
+  <div class="topline"><h2 id="raceTitle">Próbarajt</h2><button class="close" aria-label="Bezárás">×</button></div>
+  <p id="raceDesc">Kitalált eredményeket látsz a választásaid alapján. A Neptunba semmit sem küldünk.</p>
+  <div id="steps"></div>
+  <p id="explain" role="status"></p>
+  <button class="btn full" id="next"></button>
+</dialog>
+<dialog id="coffee" aria-labelledby="coffeeTitle" aria-describedby="coffeeDescription coffeeNote coffeeData">
+  <div class="coffeeBar">
+    <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M6 3l1 3m4-4 1 3M2 22h18"/></svg>Önkéntes támogatás</span>
+    <button id="coffeeClose" type="button" aria-label="Bezárás" autofocus>×</button>
+  </div>
+  <h2 id="coffeeTitle">Meghívsz egy kávéra?</h2>
+  <p id="coffeeDescription">Ha időt spóroltál a Kreditrajttal, egy kávé árával segítheted a fejlesztést. Minden funkció ingyenes marad. A támogatásért nem jár előny a tárgyfelvételnél.</p>
+  <div class="coffeeInfo">
+    <strong id="coffeeCreator" hidden></strong>
+    <p id="coffeeNote" role="status"></p>
+  </div>
+  <p id="coffeeData">A Neptun-adataidat és a tárgylistádat nem küldjük el. A Buy Me a Coffee megoszthatja a fejlesztővel a támogatás adatait, köztük a nevedet és az e-mail-címedet.</p>
+  <a id="coffeeOut" hidden rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer">Tovább a Buy Me a Coffee oldalára ↗</a>
+  <button id="coffeeTrial" type="button" hidden>Próba fizetés nélkül</button>
+  <button id="coffeeBack" type="button">Most nem</button>
+</dialog>
+</body>
+</html>
